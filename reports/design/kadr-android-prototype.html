@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Кадр — прототип</title>
+<title>AniShot (Кадр) — прототип всех экранов и попапов</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@
     --line: #e4dbd2;
     --nav: #221e1b;
     --canvas: #e6dfd6;
+    --danger: #b42318;
   }
   * { box-sizing: border-box; }
   body {
@@ -27,14 +28,14 @@
     font-family: Manrope, sans-serif;
   }
   header {
-    max-width: 920px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 48px 28px 8px;
+    padding: 40px 28px 8px;
   }
   .kicker {
     margin: 0;
     color: var(--accent);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -43,17 +44,17 @@
     margin: 8px 0 0;
     font-family: Fraunces, serif;
     font-weight: 640;
-    font-size: 56px;
+    font-size: 52px;
     letter-spacing: -0.03em;
     line-height: 0.95;
   }
-  header p.lead { color: var(--muted); max-width: 460px; line-height: 1.45; }
+  header p.lead { color: var(--muted); max-width: 660px; line-height: 1.45; }
   .board {
     display: flex;
     flex-wrap: wrap;
     gap: 28px;
     justify-content: center;
-    padding: 28px 24px 72px;
+    padding: 24px 24px 72px;
   }
   .slot { width: 300px; }
   .slot > p {
@@ -61,7 +62,7 @@
     text-align: center;
     color: var(--muted);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
   }
   .phone {
     height: 640px;
@@ -74,92 +75,115 @@
     display: flex;
     flex-direction: column;
   }
+  .scroll {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    scrollbar-width: none;
+  }
+  .scroll::-webkit-scrollbar { display: none; }
   .art {
     position: relative;
-    min-height: 0;
+    min-height: 220px;
     flex: 1;
     overflow: hidden;
     background: #f4c7b6;
   }
+  .art.compact { flex: none; height: 210px; }
   .art img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     animation: push 8.4s ease-in-out infinite alternate;
   }
-  @keyframes push { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @keyframes push { from { transform: scale(1); } to { transform: scale(1.06); } }
   .float {
     position: absolute;
     background: rgba(255, 251, 247, 0.94);
     border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 13px;
+    padding: 5px 11px;
+    font-size: 12px;
     font-weight: 600;
-    animation: bob 3s ease-in-out infinite alternate;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
   }
-  .float.a { top: 28px; left: 18px; }
-  .float.b { top: 78px; right: 18px; animation-delay: .4s; }
-  @keyframes bob { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
-  .sheet { padding: 8px 22px 18px; }
+  .float.a { bottom: 12px; left: 12px; }
+  .float.b { top: 12px; right: 12px; color: var(--accent); font-weight: 700; }
+  .float.top-a { top: 24px; left: 16px; }
+  .float.top-b { top: 68px; right: 16px; }
+  .sheet { padding: 10px 20px 18px; }
   .display {
     margin: 6px 0 0;
     font-family: Fraunces, serif;
     font-weight: 640;
-    font-size: 30px;
+    font-size: 28px;
     letter-spacing: -0.03em;
-    line-height: 0.96;
+    line-height: 0.98;
   }
-  .muted { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 8px 0 0; }
-  .dots { display: flex; gap: 6px; margin-top: 14px; align-items: center; }
+  .muted { color: var(--muted); font-size: 13px; line-height: 1.4; margin: 6px 0 0; }
+  .dots { display: flex; gap: 6px; margin-top: 12px; align-items: center; }
   .dots i { height: 8px; border-radius: 99px; background: var(--line); display: block; }
   .dots i.on { width: 22px; background: var(--accent); }
   .dots i.off { width: 8px; }
   .btn {
     display: block;
     width: 100%;
-    margin-top: 14px;
-    height: 52px;
+    margin-top: 12px;
+    height: 48px;
     border: 0;
-    border-radius: 26px;
+    border-radius: 24px;
     background: var(--accent);
     color: white;
     font-family: inherit;
     font-weight: 700;
-    font-size: 16px;
+    font-size: 15px;
     cursor: pointer;
   }
-  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.55; cursor: default; }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
   .textbtn {
     display: block;
     width: 100%;
     margin-top: 4px;
-    height: 40px;
+    height: 36px;
     border: 0;
     background: transparent;
     font-family: inherit;
     font-weight: 600;
+    font-size: 13px;
     color: var(--ink);
     cursor: pointer;
   }
+  .textbtn.danger { color: var(--danger); }
   .field {
-    margin-top: 10px;
+    margin-top: 9px;
     background: var(--surface);
-    border-radius: 16px;
-    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 9px 12px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
   }
-  .screen { padding: 16px 16px 96px; }
+  .error-text {
+    margin: 8px 0 0;
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .screen { padding: 14px 16px 86px; }
   .nav {
     position: absolute;
     left: 14px;
     right: 14px;
     bottom: 12px;
-    height: 56px;
+    height: 52px;
     background: var(--nav);
-    border-radius: 28px;
+    border-radius: 26px;
     display: flex;
     align-items: stretch;
+    z-index: 2;
   }
   .nav span {
     flex: 1;
@@ -169,8 +193,8 @@
   }
   .nav svg {
     display: block;
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
     fill: none;
     stroke: #c8bdb4;
     stroke-width: 1.8;
@@ -179,23 +203,25 @@
   }
   .nav .on svg { stroke: #ff5c38; }
   .stage {
-    height: 200px;
-    border-radius: 26px;
+    height: 170px;
+    border-radius: 24px;
     overflow: hidden;
     position: relative;
     background: #f4c7b6;
-    margin-top: 12px;
+    margin-top: 10px;
   }
   .stage img { width: 100%; height: 100%; object-fit: cover; }
   .row { display: flex; gap: 8px; margin-top: 10px; }
   .choice {
     flex: 1;
-    height: 46px;
-    border-radius: 16px;
+    height: 40px;
+    border-radius: 14px;
     border: 1px solid var(--line);
     background: var(--surface);
     font-family: inherit;
     font-weight: 600;
+    font-size: 12px;
+    color: var(--ink);
     cursor: pointer;
   }
   .choice.on { background: var(--ink); color: white; border-color: var(--ink); }
@@ -203,80 +229,166 @@
     margin-top: 12px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 22px;
+    border-radius: 20px;
     padding: 10px;
     display: flex;
     gap: 10px;
     align-items: center;
   }
-  .card img { width: 64px; height: 88px; object-fit: cover; border-radius: 14px; background: var(--peach); }
-  .card h3 { margin: 0; font-family: Fraunces, serif; font-size: 20px; }
-  .percent { margin-left: auto; color: var(--accent); font-family: Fraunces, serif; font-size: 26px; }
+  .card.col { display: block; padding: 12px; }
+  .card img { width: 60px; height: 84px; object-fit: cover; border-radius: 12px; background: var(--peach); flex-shrink: 0; }
+  .card h3 { margin: 0; font-family: Fraunces, serif; font-size: 18px; }
+  .percent { margin-left: auto; color: var(--accent); font-family: Fraunces, serif; font-size: 24px; }
   .chip {
     display: inline-block;
     background: var(--peach);
     color: var(--accent);
     border-radius: 99px;
-    padding: 4px 10px;
-    font-size: 12px;
+    padding: 4px 9px;
+    font-size: 11px;
     font-weight: 700;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
   }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .chip.dark { color: var(--ink); }
+  .banner-chip {
+    display: block;
+    margin-top: 10px;
+    background: var(--peach);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
   .poster {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: 16px;
     overflow: hidden;
   }
-  .poster img { width: 100%; height: 78px; object-fit: cover; display: block; background: var(--peach); }
-  .poster div { padding: 8px 8px 10px; }
-  .poster strong { display: block; font-family: Fraunces, serif; font-size: 14px; }
+  .poster img { width: 100%; height: 74px; object-fit: cover; display: block; background: var(--peach); }
+  .poster div { padding: 7px 8px 9px; }
+  .poster strong { display: block; font-family: Fraunces, serif; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .poster em { color: var(--accent); font-style: normal; font-weight: 700; font-size: 12px; }
-  .hero { height: 210px; position: relative; }
+  .hero { height: 158px; position: relative; }
   .hero img { width: 100%; height: 100%; object-fit: cover; }
   .back {
     position: absolute;
-    top: 14px;
-    left: 14px;
-    width: 34px;
-    height: 34px;
+    top: 12px;
+    left: 12px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: #fffbf7;
     display: grid;
     place-items: center;
     font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
   }
-  .overlap { margin-top: -28px; background: var(--bg); border-radius: 26px 26px 0 0; padding: 16px 18px 0; position: relative; }
-  .score { color: var(--accent); font-family: Fraunces, serif; font-size: 36px; margin: 0; }
-  .notice { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-align: center; }
-  .notice img { width: 100%; height: 72px; object-fit: cover; }
-  .notice p { margin: 8px 12px 12px; }
+  .overlap { margin-top: -24px; background: var(--bg); border-radius: 24px 24px 0 0; padding: 14px 16px 24px; position: relative; }
+  .score { color: var(--accent); font-family: Fraunces, serif; font-size: 32px; margin: 0; }
+  .notice { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-align: center; padding-bottom: 10px; }
+  .notice img { width: 100%; height: 76px; object-fit: cover; }
+  .notice p { margin: 8px 12px 6px; font-size: 13px; }
   .avatar {
-    width: 84px; height: 84px; border-radius: 50%;
+    width: 76px; height: 76px; border-radius: 50%;
     background: var(--peach); border: 2px solid var(--accent);
     display: grid; place-items: center;
-    font-family: Fraunces, serif; font-size: 34px; margin: 8px auto 0;
+    font-family: Fraunces, serif; font-size: 30px; margin: 4px auto 0;
   }
-  .stats { display: flex; gap: 8px; margin-top: 12px; }
-  .stat { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px; }
-  .stat b { font-family: Fraunces, serif; font-size: 24px; }
-  .hidden { display: none; }
+  .stats { display: flex; gap: 8px; margin-top: 10px; }
+  .stat { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px; }
+  .stat b { font-family: Fraunces, serif; font-size: 22px; }
+  .empty-box { text-align: center; margin-top: 18px; }
+  .empty-box img { width: 100%; height: 168px; object-fit: cover; border-radius: 20px; }
+  .stepper { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+  .step-btn {
+    width: 36px; height: 36px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--bg);
+    font-weight: 700; font-size: 16px; cursor: pointer;
+  }
+  .rate-btn {
+    height: 36px; padding: 0 12px; border-radius: 18px; border: 0;
+    background: var(--accent); color: white; font-family: inherit;
+    font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+  /* Popup AlertDialog & Toast inside phone */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 23, 20, 0.56);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 10;
+  }
+  .modal-card {
+    width: 100%;
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  }
+  .modal-card h4 { margin: 0 0 10px; font-family: Fraunces, serif; font-size: 17px; }
+  .video-box {
+    position: relative;
+    height: 148px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #14110f;
+  }
+  .video-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+  .video-controls {
+    position: absolute;
+    left: 8px; right: 8px; bottom: 8px;
+    background: rgba(28, 23, 20, 0.78);
+    color: white;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .video-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.28); border-radius: 99px; overflow: hidden; }
+  .video-bar i { display: block; width: 42%; height: 100%; background: var(--accent); }
+  .toast {
+    position: absolute;
+    left: 22px; right: 22px; bottom: 74px;
+    background: rgba(34, 30, 27, 0.94);
+    color: white;
+    border-radius: 999px;
+    padding: 9px 14px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 11;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .seg-bar { display: flex; gap: 6px; margin-top: 8px; }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 <header>
-  <p class="kicker">Практика 2 · прототип</p>
+  <p class="kicker">AniShot · все экраны и попапы</p>
   <h1>Кадр</h1>
-  <p class="lead">Поиск аниме по кадру и дневник просмотра. На первом экране «Дальше» листает онбординг до входа. На карточке «В список» показывает, что гость сохранить не может.</p>
+  <p class="lead">Полный набор экранов, состояний и всплывающих окон приложения: онбординг, вход и регистрация, поиск по фото/видео/демо-кадру, попап превью-клипа и тосты, каталог (+ offline), карточка для гостя и пользователя (статус, оценка, удаление), дневник и профиль.</p>
 </header>
+
 <div class="board">
+  <!-- 1. Онбординг -->
   <div class="slot">
-    <p>Онбординг и вход</p>
+    <p>1. Онбординг (3 слайда)</p>
     <section class="phone" id="phone-onb" aria-label="Онбординг">
       <div class="art">
         <img id="onbArt" src="assets/art_onb_camera.jpg" alt="">
-        <span class="float a" id="onbA">фото</span>
-        <span class="float b" id="onbB">стоп-кадр</span>
+        <span class="float top-a" id="onbA">фото</span>
+        <span class="float top-b" id="onbB">стоп-кадр</span>
       </div>
       <div class="sheet">
         <p class="kicker" id="onbKicker">Кадр</p>
@@ -284,19 +396,35 @@
         <p class="muted" id="onbLead">Фото или стоп-кадр. Тайтл, серия и таймкод.</p>
         <div class="dots" id="onbDots"><i class="on"></i><i class="off"></i><i class="off"></i></div>
         <button class="btn" id="onbNext" type="button">Дальше</button>
-        <div id="onbForm" class="hidden">
-          <div class="field">Почта</div>
-          <div class="field">Пароль</div>
-          <button class="btn" type="button">Войти</button>
-          <button class="textbtn" type="button">Создать аккаунт</button>
-          <button class="textbtn" type="button">Продолжить как гость</button>
-        </div>
       </div>
     </section>
   </div>
 
+  <!-- 2. Вход -->
   <div class="slot">
-    <p>Регистрация</p>
+    <p>2. Вход (Firebase Auth + Гость)</p>
+    <section class="phone" id="phone-login" aria-label="Вход">
+      <div class="art compact">
+        <img src="assets/art_onb_list.jpg" alt="">
+        <span class="float top-a">дневник</span>
+        <span class="float top-b">оценка</span>
+      </div>
+      <div class="sheet">
+        <p class="kicker">Дневник</p>
+        <h2 class="display" style="font-size:25px">Список, как<br>дневник просмотра</h2>
+        <div class="field">Почта: misha@mirea.ru</div>
+        <div class="field">Пароль: ••••••••</div>
+        <p class="error-text hidden" id="loginErr">Введите почту и пароль не короче 6 символов.</p>
+        <button class="btn" id="loginBtn" type="button">Войти</button>
+        <button class="textbtn" type="button">Создать аккаунт</button>
+        <button class="textbtn" type="button">Продолжить как гость</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. Регистрация -->
+  <div class="slot">
+    <p>3. Регистрация</p>
     <section class="phone" id="phone-register" aria-label="Регистрация">
       <div class="hero"><img src="assets/art_onb_list.jpg" alt=""><div class="back">‹</div></div>
       <div class="overlap">
@@ -311,194 +439,371 @@
     </section>
   </div>
 
+  <!-- 4. Поиск по кадру -->
   <div class="slot">
-    <p>Поиск по кадру</p>
-    <section class="phone" id="phone-search" aria-label="Поиск">
-      <div class="screen">
-        <p class="kicker">Поиск</p>
-        <h2 class="display">Наведите<br>на сцену</h2>
-        <div class="stage"><img id="searchArt" src="assets/art_onb_camera.jpg" alt=""><span class="float a" id="searchCap">Выберите источник кадра</span></div>
-        <div class="row">
-          <button class="choice" id="pickPhoto" type="button">Фото</button>
-          <button class="choice" id="pickVideo" type="button">Кадр из видео</button>
-        </div>
-        <button class="btn" id="findBtn" type="button">Найти&nbsp;&nbsp;›››</button>
-        <div class="card hidden" id="result">
-          <img id="resultImg" src="assets/art_guest.jpg" alt="">
-          <div>
-            <h3 id="resultTitle">Кадр не выбран</h3>
-            <p class="muted" id="resultMeta" style="margin:4px 0 0">Сначала выберите фото или кадр.</p>
-            <span class="chip hidden" id="resultMask">маска · person</span>
+    <p>4. Поиск по кадру (результат + действия)</p>
+    <section class="phone" id="phone-search" aria-label="Поиск по кадру">
+      <div class="scroll">
+        <div class="screen">
+          <p class="kicker">Поиск</p>
+          <h2 class="display">Наведите<br>на сцену</h2>
+          <div class="stage">
+            <img id="searchArt" src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt="">
+            <span class="float a" id="searchCap">Пробный кадр</span>
+            <button class="float b" id="demoPill" type="button">Пробный кадр</button>
           </div>
-          <div class="percent" id="resultPct"></div>
+          <div class="row">
+            <button class="choice on" id="pickPhoto" type="button">Фото</button>
+            <button class="choice" id="pickVideo" type="button">Кадр из видео</button>
+          </div>
+          <button class="btn" id="findBtn" type="button">Найти&nbsp;&nbsp;›››</button>
+          <div class="card" id="result">
+            <img id="resultImg" src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt="">
+            <div style="min-width:0;flex:1">
+              <h3 id="resultTitle">Фрирен</h3>
+              <p class="muted" id="resultMeta" style="margin:2px 0 0">Серия 14 · 12:04</p>
+              <span class="chip" id="resultMask" style="margin-top:6px">TFLite · person</span>
+              <div style="font-size:12px;font-weight:700;margin-top:6px" id="resultOpen">Открыть карточку ›</div>
+              <div class="row" style="margin-top:6px;gap:6px">
+                <button class="chip dark" id="openClipBtn" type="button">Клип</button>
+                <button class="chip" id="saveSceneBtn" type="button">Сохранить сцену</button>
+              </div>
+            </div>
+            <div class="percent" id="resultPct">97%</div>
+          </div>
         </div>
       </div>
+
+      <!-- Попап клипа (открывается по кнопке «Клип») -->
+      <div class="modal-backdrop hidden" id="clipModal">
+        <div class="modal-card">
+          <h4>Фрирен · серия 14</h4>
+          <div class="video-box">
+            <img src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt="">
+            <div class="video-controls">
+              <span>▶</span>
+              <div class="video-bar"><i></i></div>
+              <span>0:04 / 0:09</span>
+            </div>
+          </div>
+          <button class="btn" id="closeClipBtn" type="button" style="height:42px;margin-top:12px">Закрыть</button>
+        </div>
+      </div>
+      <div class="toast hidden" id="searchToast">Сцена сохранена в дневник.</div>
+
       <nav class="nav"><span class="on" aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M15.8 15.8 20 20"></path></svg></span><span aria-label="Каталог"><svg viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"></path></svg></span><span aria-label="Список"><svg viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.8-6 3.8V5a1 1 0 0 1 1-1z"></path></svg></span><span aria-label="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"></circle><path d="M6 19.5c.7-3.3 3-5 6-5s5.3 1.7 6 5"></path></svg></span></nav>
     </section>
   </div>
 
+  <!-- 5. Попап: Превью-клип сцены + Toast -->
   <div class="slot">
-    <p>Каталог</p>
-    <section class="phone" id="phone-catalog" aria-label="Каталог">
+    <p>5. Попап клипа + Toast</p>
+    <section class="phone" aria-label="Попап превью клипа">
       <div class="screen">
-        <p class="kicker">Подборка</p>
-        <h2 class="display">Каталог <span class="chip">4</span></h2>
-        <div class="grid">
-          <article class="poster"><img src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt=""><div><strong>Фрирен</strong><em>88</em></div></article>
-          <article class="poster"><img src="https://cdn.myanimelist.net/images/anime/1171/109222l.jpg" alt=""><div><strong>Магическая битва</strong><em>86</em></div></article>
-          <article class="poster"><img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx126403-BfVSRzWUtVFW.png" alt=""><div><strong>Агенты времени</strong><em>85</em></div></article>
-          <article class="poster"><img src="https://cdn.myanimelist.net/images/anime/1806/126216l.jpg" alt=""><div><strong>Человек-бензопила</strong><em>84</em></div></article>
+        <p class="kicker">Поиск</p>
+        <h2 class="display">Наведите<br>на сцену</h2>
+        <div class="stage"><img src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt=""></div>
+      </div>
+      <div class="modal-backdrop">
+        <div class="modal-card">
+          <h4>Фрирен · серия 14</h4>
+          <div class="video-box">
+            <img src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt="">
+            <div class="video-controls">
+              <span>❚❚</span>
+              <div class="video-bar"><i></i></div>
+              <span>12:04</span>
+            </div>
+          </div>
+          <p class="muted" style="margin-top:8px">AlertDialog с VideoView + MediaController (зацикленное превью из trace.moe).</p>
+          <button class="btn" type="button" style="height:42px;margin-top:10px">Закрыть</button>
+        </div>
+      </div>
+      <div class="toast">Войдите, чтобы сохранить сцену.</div>
+      <nav class="nav"><span class="on" aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M15.8 15.8 20 20"></path></svg></span><span aria-label="Каталог"><svg viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"></path></svg></span><span aria-label="Список"><svg viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.8-6 3.8V5a1 1 0 0 1 1-1z"></path></svg></span><span aria-label="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"></circle><path d="M6 19.5c.7-3.3 3-5 6-5s5.3 1.7 6 5"></path></svg></span></nav>
+    </section>
+  </div>
+
+  <!-- 6. Каталог -->
+  <div class="slot">
+    <p>6. Каталог (+ offline fallback)</p>
+    <section class="phone" id="phone-catalog" aria-label="Каталог">
+      <div class="scroll">
+        <div class="screen">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <p class="kicker">Подборка</p>
+              <h2 class="display">Каталог</h2>
+            </div>
+            <button class="chip" id="toggleOffline" type="button">5 · Сеть</button>
+          </div>
+          <p class="muted hidden" id="catalogFallback" style="margin-top:8px">Сеть не ответила. Показан сохранённый каталог.</p>
+          <div class="grid">
+            <article class="poster"><img src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt=""><div><strong>Фрирен</strong><em>88</em></div></article>
+            <article class="poster"><img src="https://cdn.myanimelist.net/images/anime/1171/109222l.jpg" alt=""><div><strong>Магическая битва</strong><em>86</em></div></article>
+            <article class="poster"><img src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx126403-BfVSRzWUtVFW.png" alt=""><div><strong>Агенты времени</strong><em>85</em></div></article>
+            <article class="poster"><img src="https://cdn.myanimelist.net/images/anime/1806/126216l.jpg" alt=""><div><strong>Человек-бензопила</strong><em>84</em></div></article>
+            <article class="poster"><img src="https://cdn.myanimelist.net/images/anime/10/47347l.jpg" alt=""><div><strong>Атака титанов</strong><em>90</em></div></article>
+          </div>
         </div>
       </div>
       <nav class="nav"><span aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M15.8 15.8 20 20"></path></svg></span><span class="on" aria-label="Каталог"><svg viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"></path></svg></span><span aria-label="Список"><svg viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.8-6 3.8V5a1 1 0 0 1 1-1z"></path></svg></span><span aria-label="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"></circle><path d="M6 19.5c.7-3.3 3-5 6-5s5.3 1.7 6 5"></path></svg></span></nav>
     </section>
   </div>
 
+  <!-- 7. Карточка аниме (Гость) -->
   <div class="slot">
-    <p>Карточка и гость</p>
-    <section class="phone" id="phone-details" aria-label="Карточка">
-      <div class="hero"><img src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt=""><div class="back">‹</div></div>
-      <div class="overlap">
-        <p class="score">88 <span style="font-size:13px;color:var(--muted);font-family:Manrope,sans-serif">из 100</span></p>
-        <h2 class="display" style="font-size:28px">Фрирен</h2>
-        <p class="muted">葬送のフリーレン</p>
-        <span class="chip" style="color:var(--ink);margin-top:8px">2023 · MADHOUSE · 28 серий</span>
-        <p class="muted">Эльф-маг Фрирен провожает товарищей после победы над королём демонов.</p>
-        <button class="btn" id="saveBtn" type="button">В список&nbsp;&nbsp;›››</button>
-        <div class="notice hidden" id="guest">
-          <img src="assets/art_guest.jpg" alt="">
-          <p>Войдите, чтобы сохранить тайтл в список.</p>
-          <button class="btn" type="button" style="margin:0 0 12px">Войти</button>
+    <p>7. Карточка аниме (Гость / попап)</p>
+    <section class="phone" id="phone-details-guest" aria-label="Карточка для гостя">
+      <div class="scroll">
+        <div class="hero" style="height:130px"><img src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt=""><div class="back">‹</div></div>
+        <div class="overlap">
+          <p class="score">88 <span style="font-size:12px;color:var(--muted);font-family:Manrope,sans-serif">из 100</span></p>
+          <h2 class="display" style="font-size:25px">Фрирен</h2>
+          <p class="muted">葬送のフリーレン</p>
+          <span class="chip dark" style="margin-top:6px">2023 · MADHOUSE · 28 серий</span>
+          <p class="muted">Эльф-маг Фрирен провожает товарищей после победы над королём демонов.</p>
+          <button class="btn" id="saveGuestBtn" type="button">В список&nbsp;&nbsp;›››</button>
+          <div class="notice" id="guestNotice">
+            <img src="assets/art_guest.jpg" alt="">
+            <p>Войдите, чтобы сохранить тайтл в список.</p>
+            <div style="padding:0 12px"><button class="btn" type="button" style="margin-top:4px;height:42px">Войти</button></div>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
+  <!-- 8. Карточка аниме (Пользователь: статус, оценка, удаление) -->
   <div class="slot">
-    <p>Мой список</p>
-    <section class="phone" id="phone-list" aria-label="Мой список">
-      <div class="screen">
-        <p class="kicker">Дневник</p>
-        <h2 class="display">Мой список</h2>
-        <div class="card">
-          <img src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt="">
-          <div>
-            <h3>Фрирен</h3>
-            <span class="chip">Смотрю</span>
+    <p>8. Карточка (Статус, оценка, удаление)</p>
+    <section class="phone" id="phone-details-user" aria-label="Карточка для пользователя">
+      <div class="scroll">
+        <div class="hero" style="height:120px"><img src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt=""><div class="back">‹</div></div>
+        <div class="overlap">
+          <p class="score" style="font-size:28px">88 <span style="font-size:12px;color:var(--muted);font-family:Manrope,sans-serif">из 100</span></p>
+          <h2 class="display" style="font-size:24px">Фрирен</h2>
+          <span class="chip dark" style="margin-top:6px">2023 · MADHOUSE · 28 серий</span>
+          <button class="btn" id="inListBtn" type="button" disabled style="height:42px;margin-top:10px">В списке</button>
+          <div class="card col" id="manageCard">
+            <p class="kicker">Статус и оценка</p>
+            <div class="row" style="margin-top:8px;gap:4px">
+              <button class="choice on" data-status="Смотрю" type="button" style="flex:0.9;padding:0 4px;font-size:11px;white-space:nowrap">Смотрю</button>
+              <button class="choice" data-status="Просмотрено" type="button" style="flex:1.25;padding:0 4px;font-size:11px;white-space:nowrap">Просмотрено</button>
+              <button class="choice" data-status="В планах" type="button" style="flex:0.95;padding:0 4px;font-size:11px;white-space:nowrap">В планах</button>
+            </div>
+            <div class="stepper">
+              <button class="step-btn" id="scoreMinus" type="button">-</button>
+              <div style="flex:1;text-align:center;font-weight:700;font-size:13px" id="myScoreLabel">Оценка: 8/10</div>
+              <button class="step-btn" id="scorePlus" type="button">+</button>
+              <button class="rate-btn" id="rateBtn" type="button">Оценить</button>
+            </div>
+            <button class="textbtn danger" id="removeListBtn" type="button" style="margin-top:6px">Удалить из списка</button>
           </div>
-          <div class="percent" style="color:var(--ink)">—</div>
+          <div class="notice" id="userNotice" style="padding:10px 12px">
+            <p style="margin:0" id="userNoticeText">Статус обновлён: Смотрю.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 9. Мой список (пользователь + сохранённая сцена) -->
+  <div class="slot">
+    <p>9. Мой список (+ сохранённые сцены)</p>
+    <section class="phone" id="phone-list" aria-label="Мой список">
+      <div class="scroll">
+        <div class="screen">
+          <p class="kicker">Дневник</p>
+          <h2 class="display">Мой список</h2>
+          <div class="banner-chip">Сохранённых сцен: 1 · Фрирен (сер. 14)</div>
+          <div class="card">
+            <img src="https://cdn.myanimelist.net/images/anime/1015/138006l.jpg" alt="">
+            <div>
+              <h3>Фрирен</h3>
+              <p class="muted" style="margin:2px 0 0">Смотрю</p>
+            </div>
+            <div class="percent" style="color:var(--ink);font-size:16px">8/10</div>
+          </div>
+          <div class="card">
+            <img src="https://cdn.myanimelist.net/images/anime/1171/109222l.jpg" alt="">
+            <div>
+              <h3>Магическая битва</h3>
+              <p class="muted" style="margin:2px 0 0">В планах</p>
+            </div>
+            <div class="percent" style="color:var(--ink);font-size:16px">—</div>
+          </div>
         </div>
       </div>
       <nav class="nav"><span aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M15.8 15.8 20 20"></path></svg></span><span aria-label="Каталог"><svg viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"></path></svg></span><span class="on" aria-label="Список"><svg viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.8-6 3.8V5a1 1 0 0 1 1-1z"></path></svg></span><span aria-label="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"></circle><path d="M6 19.5c.7-3.3 3-5 6-5s5.3 1.7 6 5"></path></svg></span></nav>
     </section>
   </div>
 
+  <!-- 10. Мой список (Гость / Пусто) -->
   <div class="slot">
-    <p>Профиль</p>
-    <section class="phone" id="phone-profile" aria-label="Профиль">
+    <p>10. Мой список (Гость / Пусто)</p>
+    <section class="phone" id="phone-list-empty" aria-label="Мой список пустой">
+      <div class="screen">
+        <p class="kicker">Дневник</p>
+        <h2 class="display">Мой список</h2>
+        <div class="seg-bar">
+          <button class="choice on" id="listGuestMode" type="button">Гость</button>
+          <button class="choice" id="listEmptyMode" type="button">Пустой аккаунт</button>
+        </div>
+        <div class="empty-box">
+          <img id="listEmptyImg" src="assets/art_guest.jpg" alt="">
+          <p class="muted" id="listEmptyText" style="margin-top:12px">Каталог открыт. Чтобы сохранять тайтлы, войдите.</p>
+        </div>
+      </div>
+      <nav class="nav"><span aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M15.8 15.8 20 20"></path></svg></span><span aria-label="Каталог"><svg viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"></path></svg></span><span class="on" aria-label="Список"><svg viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.8-6 3.8V5a1 1 0 0 1 1-1z"></path></svg></span><span aria-label="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"></circle><path d="M6 19.5c.7-3.3 3-5 6-5s5.3 1.7 6 5"></path></svg></span></nav>
+    </section>
+  </div>
+
+  <!-- 11. Профиль (Пользователь) -->
+  <div class="slot">
+    <p>11. Профиль (Пользователь)</p>
+    <section class="phone" id="phone-profile" aria-label="Профиль пользователя">
       <div class="screen">
         <p class="kicker">Вы</p>
         <h2 class="display">Профиль</h2>
-        <div class="card" style="display:block;text-align:center;padding:18px">
+        <div class="card col" style="text-align:center;padding:18px">
           <div class="avatar">М</div>
           <h3 style="margin-top:10px">Михаил</h3>
           <p class="muted">misha@mirea.ru</p>
-          <span class="chip">Коллекционер</span>
+          <span class="chip" style="margin-top:8px">Коллекционер</span>
         </div>
         <div class="stats">
-          <div class="stat"><b>1</b><div class="muted">В списке</div></div>
-          <div class="stat"><b style="font-size:16px">сегодня</b><div class="muted">Последний вход</div></div>
+          <div class="stat"><b>2</b><div class="muted">В списке</div></div>
+          <div class="stat"><b style="font-size:15px">2026-11-17</b><div class="muted">Последний вход</div></div>
         </div>
-        <button class="textbtn" type="button">Выйти</button>
+        <button class="textbtn" type="button" style="margin-top:10px">Выйти</button>
+      </div>
+      <nav class="nav"><span aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M15.8 15.8 20 20"></path></svg></span><span aria-label="Каталог"><svg viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"></path></svg></span><span aria-label="Список"><svg viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.8-6 3.8V5a1 1 0 0 1 1-1z"></path></svg></span><span class="on" aria-label="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"></circle><path d="M6 19.5c.7-3.3 3-5 6-5s5.3 1.7 6 5"></path></svg></span></nav>
+    </section>
+  </div>
+
+  <!-- 12. Профиль (Гость) -->
+  <div class="slot">
+    <p>12. Профиль (Гость)</p>
+    <section class="phone" id="phone-profile-guest" aria-label="Профиль гостя">
+      <div class="screen">
+        <p class="kicker">Вы</p>
+        <h2 class="display">Профиль</h2>
+        <div class="card col" style="text-align:center;padding:18px">
+          <div class="avatar">Г</div>
+          <h3 style="margin-top:10px">Гость</h3>
+          <p class="muted">Без аккаунта</p>
+          <span class="chip" style="margin-top:8px">Гость</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>0</b><div class="muted">В списке</div></div>
+          <div class="stat"><b style="font-size:15px">—</b><div class="muted">Последний вход</div></div>
+        </div>
+        <button class="btn" type="button" style="margin-top:14px">Войти или создать аккаунт</button>
       </div>
       <nav class="nav"><span aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M15.8 15.8 20 20"></path></svg></span><span aria-label="Каталог"><svg viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"></path></svg></span><span aria-label="Список"><svg viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.8-6 3.8V5a1 1 0 0 1 1-1z"></path></svg></span><span class="on" aria-label="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"></circle><path d="M6 19.5c.7-3.3 3-5 6-5s5.3 1.7 6 5"></path></svg></span></nav>
     </section>
   </div>
 </div>
+
 <script>
   const pages = [
-    {
-      art: "assets/art_onb_camera.jpg",
-      a: "фото", b: "стоп-кадр",
-      kicker: "Кадр",
-      title: "Найди аниме<br>по одному кадру",
-      lead: "Фото или стоп-кадр. Тайтл, серия и таймкод."
-    },
-    {
-      art: "assets/art_onb_match.jpg",
-      a: "серия", b: "таймкод",
-      kicker: "Узнавание",
-      title: "Серия, таймкод<br>и сходство",
-      lead: "Покажем серию, минуту и насколько кадр похож."
-    },
-    {
-      art: "assets/art_onb_list.jpg",
-      a: "дневник", b: "оценка",
-      kicker: "Дневник",
-      title: "Список, как<br>дневник просмотра",
-      lead: "Гость листает каталог. В список пишет свой аккаунт."
-    }
+    { art: "assets/art_onb_camera.jpg", a: "фото", b: "стоп-кадр", kicker: "Кадр", title: "Найди аниме<br>по одному кадру", lead: "Фото или стоп-кадр. Тайтл, серия и таймкод." },
+    { art: "assets/art_onb_match.jpg", a: "серия", b: "таймкод", kicker: "Узнавание", title: "Серия, таймкод<br>и сходство", lead: "Покажем серию, минуту и насколько кадр похож." },
+    { art: "assets/art_onb_list.jpg", a: "дневник", b: "оценка", kicker: "Дневник", title: "Список, как<br>дневник просмотра", lead: "Гость листает каталог. В список пишет свой аккаунт." }
   ];
   let step = 0;
   const dots = document.querySelectorAll("#onbDots i");
   document.getElementById("onbNext").addEventListener("click", () => {
-    step = Math.min(step + 1, pages.length - 1);
-    const page = pages[step];
-    document.getElementById("onbArt").src = page.art;
-    document.getElementById("onbA").textContent = page.a;
-    document.getElementById("onbB").textContent = page.b;
-    document.getElementById("onbKicker").textContent = page.kicker;
-    document.getElementById("onbTitle").innerHTML = page.title;
-    document.getElementById("onbLead").textContent = page.lead;
-    dots.forEach((dot, index) => {
-      dot.className = index === step ? "on" : "off";
-    });
-    if (step === pages.length - 1) {
-      document.getElementById("onbNext").classList.add("hidden");
-      document.getElementById("onbForm").classList.remove("hidden");
-    }
+    step = (step + 1) % pages.length;
+    const p = pages[step];
+    document.getElementById("onbArt").src = p.art;
+    document.getElementById("onbA").textContent = p.a;
+    document.getElementById("onbB").textContent = p.b;
+    document.getElementById("onbKicker").textContent = p.kicker;
+    document.getElementById("onbTitle").innerHTML = p.title;
+    document.getElementById("onbLead").textContent = p.lead;
+    dots.forEach((d, i) => d.className = i === step ? "on" : "off");
+    document.getElementById("onbNext").textContent = step === pages.length - 1 ? "Сначала" : "Дальше";
   });
 
-  let source = "none";
-  function mark(id, on) {
-    document.getElementById(id).classList.toggle("on", on);
+  document.getElementById("loginBtn").addEventListener("click", () => {
+    document.getElementById("loginErr").classList.toggle("hidden");
+  });
+
+  let source = "photo";
+  function markSearch(id) {
+    document.getElementById("pickPhoto").classList.toggle("on", id === "pickPhoto");
+    document.getElementById("pickVideo").classList.toggle("on", id === "pickVideo");
   }
   document.getElementById("pickPhoto").addEventListener("click", () => {
-    source = "photo";
-    mark("pickPhoto", true);
-    mark("pickVideo", false);
-    document.getElementById("searchCap").textContent = "Пробный кадр";
-    document.getElementById("searchArt").src = "https://cdn.myanimelist.net/images/anime/1015/138006l.jpg";
+    source = "photo"; markSearch("pickPhoto");
+    document.getElementById("searchCap").textContent = "Фото выбрано";
   });
   document.getElementById("pickVideo").addEventListener("click", () => {
-    source = "video";
-    mark("pickVideo", true);
-    mark("pickPhoto", false);
-    document.getElementById("searchCap").textContent = "Кадр 12:04";
-    document.getElementById("searchArt").src = "https://cdn.myanimelist.net/images/anime/1015/138006l.jpg";
+    source = "video"; markSearch("pickVideo");
+    document.getElementById("searchCap").textContent = "Кадр из видео";
   });
-  document.getElementById("findBtn").addEventListener("click", () => {
-    const card = document.getElementById("result");
-    card.classList.remove("hidden");
-    if (source === "none") {
-      document.getElementById("resultImg").src = "assets/art_guest.jpg";
-      document.getElementById("resultTitle").textContent = "Кадр не выбран";
-      document.getElementById("resultMeta").textContent = "Сначала нажмите «Фото» или «Кадр из видео».";
-      document.getElementById("resultPct").textContent = "";
-      document.getElementById("resultMask").classList.add("hidden");
-      return;
-    }
-    document.getElementById("resultImg").src = "https://cdn.myanimelist.net/images/anime/1015/138006l.jpg";
-    document.getElementById("resultTitle").textContent = "Фрирен";
-    document.getElementById("resultMeta").textContent = "Серия 14   ·   12:04";
-    document.getElementById("resultPct").textContent = "97%";
-    document.getElementById("resultMask").classList.remove("hidden");
-    document.querySelector("#phone-search .stage").style.height = "132px";
+  document.getElementById("demoPill").addEventListener("click", () => {
+    source = "demo"; markSearch("");
+    document.getElementById("searchCap").textContent = "Пробный кадр";
   });
-  document.getElementById("saveBtn").addEventListener("click", () => {
-    document.getElementById("guest").classList.remove("hidden");
-    document.querySelector("#phone-details .hero").style.height = "96px";
-    document.querySelector("#guest img").style.height = "48px";
+  document.getElementById("openClipBtn").addEventListener("click", () => {
+    document.getElementById("clipModal").classList.remove("hidden");
+  });
+  document.getElementById("closeClipBtn").addEventListener("click", () => {
+    document.getElementById("clipModal").classList.add("hidden");
+  });
+  document.getElementById("saveSceneBtn").addEventListener("click", () => {
+    const t = document.getElementById("searchToast");
+    t.classList.remove("hidden");
+    setTimeout(() => t.classList.add("hidden"), 2000);
+  });
+
+  let offline = false;
+  document.getElementById("toggleOffline").addEventListener("click", () => {
+    offline = !offline;
+    document.getElementById("catalogFallback").classList.toggle("hidden", !offline);
+    document.getElementById("toggleOffline").textContent = offline ? "5 · Офлайн" : "5 · Сеть";
+  });
+
+  let score = 8;
+  document.querySelectorAll("#manageCard [data-status]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#manageCard [data-status]").forEach(b => b.classList.remove("on"));
+      btn.classList.add("on");
+      document.getElementById("userNoticeText").textContent = "Статус обновлён: " + btn.dataset.status + ".";
+    });
+  });
+  document.getElementById("scoreMinus").addEventListener("click", () => {
+    score = Math.max(1, score - 1);
+    document.getElementById("myScoreLabel").textContent = "Оценка: " + score + "/10";
+  });
+  document.getElementById("scorePlus").addEventListener("click", () => {
+    score = Math.min(10, score + 1);
+    document.getElementById("myScoreLabel").textContent = "Оценка: " + score + "/10";
+  });
+  document.getElementById("rateBtn").addEventListener("click", () => {
+    document.getElementById("userNoticeText").textContent = "Оценка " + score + "/10 сохранена.";
+  });
+  document.getElementById("removeListBtn").addEventListener("click", () => {
+    document.getElementById("manageCard").classList.add("hidden");
+    document.getElementById("inListBtn").disabled = false;
+    document.getElementById("inListBtn").textContent = "В список    ›››";
+    document.getElementById("userNoticeText").textContent = "Удалено из списка.";
+  });
+
+  document.getElementById("listGuestMode").addEventListener("click", () => {
+    document.getElementById("listGuestMode").classList.add("on");
+    document.getElementById("listEmptyMode").classList.remove("on");
+    document.getElementById("listEmptyImg").src = "assets/art_guest.jpg";
+    document.getElementById("listEmptyText").textContent = "Каталог открыт. Чтобы сохранять тайтлы, войдите.";
+  });
+  document.getElementById("listEmptyMode").addEventListener("click", () => {
+    document.getElementById("listEmptyMode").classList.add("on");
+    document.getElementById("listGuestMode").classList.remove("on");
+    document.getElementById("listEmptyImg").src = "assets/art_onb_list.jpg";
+    document.getElementById("listEmptyText").textContent = "Здесь появятся тайтлы из карточки.";
   });
 </script>
 </body>
